@@ -2,20 +2,28 @@ import { configureStore } from "@reduxjs/toolkit";
 import { productsApi } from "../services/productsApi";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import cartReducer from "@/features/Cart/cartSlice";
+import { ordersApi } from "@/services/ordersApi";
 
 export const store = configureStore({
   reducer: {
     [productsApi.reducerPath]: productsApi.reducer,
+    [ordersApi.reducerPath]: ordersApi.reducer,
     cart: cartReducer,
   },
 
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(productsApi.middleware),
+    getDefaultMiddleware()
+      .concat(productsApi.middleware)
+      .concat(ordersApi.middleware),
 });
 setupListeners(store.dispatch);
 
 store.subscribe(() => {
-  localStorage.setItem("cart", JSON.stringify(store.getState().cart.items));
+  try {
+    localStorage.setItem("cart", JSON.stringify(store.getState().cart.items));
+  } catch (error) {
+    console.log(error);
+  }
 });
 
 export type RootState = ReturnType<typeof store.getState>;

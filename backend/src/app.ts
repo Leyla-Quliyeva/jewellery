@@ -4,6 +4,7 @@ import express from "express";
 import logger from "./middleware/logger.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
 import productRoutes from "./routes/productRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
 
@@ -15,6 +16,9 @@ app.use(logger);
 
 app.use("/api/products", productRoutes);
 
+app.use("/api/orders", orderRoutes);
+
 app.use(errorMiddleware);
+
 
 export default app;

@@ -11,17 +11,18 @@ const Footer = () => {
       <div className="h-auto flex flex-col items-center p-10 urbanist gap-12 max-sm:text-center max-sm:gap-10 lg:h-100 lg:flex-row lg:items-stretch lg:justify-between lg:gap-0">
         {/* right */}
         <div className="flex flex-col items-center -mt-7 text-center lg:block lg:text-left">
-        <Link to="/">
-        <img
-          className="w-44 cursor-pointer"
-          src={assets.logo}
-          alt={"Lujiria logo"}
-        />
-      </Link>
-      
+          <Link to="/">
+            <img
+              className="w-44 cursor-pointer"
+              src={assets.logo}
+              alt={"Lujiria logo"}
+            />
+          </Link>
+
           <p className="w-full text-lg font-medium -mt-7 text-gray-800 lg:w-[75%]">
             Where timeless beauty meets modern elegance.
           </p>
+
           <div className="flex mt-5 gap-5 cursor-pointer justify-center lg:justify-start">
             <SiInstagram
               size={24}
@@ -63,7 +64,6 @@ const Footer = () => {
               </li>
             </ul>
           </div>
-          
           <div>
             <h2 className="font-semibold text-[22px] lg:-mt-25">
               Customer Care
@@ -86,7 +86,6 @@ const Footer = () => {
               </li>
             </ul>
           </div>
-
           <div>
             <h2 className="font-semibold text-[22px] lg:-mt-25">About Us</h2>
             <hr className="w-10 border-black mt-3 max-sm:mx-auto" />

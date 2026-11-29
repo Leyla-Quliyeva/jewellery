@@ -93,4 +93,5 @@ export const {
   useGetProductsByIdQuery,
   useCreateProductMutation,
   useUpdateProductMutation,
+  useDeleteProductMutation,
 } = productsApi;

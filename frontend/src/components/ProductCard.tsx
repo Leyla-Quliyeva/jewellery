@@ -46,7 +46,8 @@ const ProductCard = ({ id, image, name, price }: ProductCardProps) => {
           />
 
           {/* Düymələr */}
-          <div className=" absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-3 transition-all duration-300 md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-3 transition-all duration-300 max-md:hidden md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100">
+            {" "}
             <button
               onClick={handleAddToCart}
               aria-label="Səbətə at"
@@ -54,7 +55,6 @@ const ProductCard = ({ id, image, name, price }: ProductCardProps) => {
             >
               <ShoppingBag size={18} />
             </button>
-
             <button
               onClick={handleQuickView}
               aria-label="Sürətli bax"

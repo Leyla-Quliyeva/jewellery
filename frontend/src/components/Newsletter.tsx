@@ -3,10 +3,10 @@ import { assets } from "../assets/assets";
 import { FaPaperPlane } from "react-icons/fa";
 import { toast } from "sonner";
 
-const Newsletter = () => {
+ const Newsletter = () => {
   const [email, setEmail] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const normalized = email.trim().toLowerCase();
