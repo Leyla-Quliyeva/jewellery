@@ -10,6 +10,10 @@ export const createMessage = async (req: Request, res: Response) => {
     if (!name?.trim() || !email?.trim() || !message?.trim()) {
       return res.status(400).json({ message: "Bütün sahələr məcburidir" });
     }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      return res.status(400).json({ message: "Email formatı düzgün deyil" });
+    }
 
     const data = {
       name: name.trim(),
@@ -19,8 +23,9 @@ export const createMessage = async (req: Request, res: Response) => {
     };
 
     const doc = await messagesRef.add(data);
-    res.status(201).json({ id: doc.id, ...data });
-  } catch {
+    res.status(201).json({ success: true, id: doc.id });
+  } catch (error) {
+    console.error(error);
     res.status(500).json({ message: "Server xetasi" });
   }
 };
