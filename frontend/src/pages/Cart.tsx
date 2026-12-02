@@ -8,12 +8,20 @@ import {
   removeFromCart,
   changeQuantity,
   clearCart,
+  applyDiscount,
 } from "@/features/Cart/cartSlice";
 import Footer from "@/components/Footer";
+import { useState } from "react";
+import { toast } from "sonner";
+
+const DISCOUNT_CODE = "LUJIRIA10";
+const DISCOUNT_PERCENT = 10;
 
 function Cart() {
   const dispatch = useDispatch();
   const cart = useSelector((state: RootState) => state.cart.items);
+  const discount = useSelector((state: RootState) => state.cart.discount);
+  const [code, setCode] = useState("");
   const { data: products = [], isLoading, isError } = useGetProductsQuery();
 
   if (isLoading) {
@@ -37,8 +45,20 @@ function Cart() {
     (sum, p) => sum + p.price * p.quantity,
     0,
   );
+
+  const discountAmount = (subtotal * discount) / 100;
   const shipping = subtotal === 0 || subtotal >= 200 ? 0 : 15;
-  const total = subtotal + shipping;
+  const total = subtotal - discountAmount + shipping;
+
+  const handleApplyCode = () => {
+    if (code.trim().toUpperCase() !== DISCOUNT_CODE) {
+      toast.error("Invalid discount code");
+      return;
+    }
+    dispatch(applyDiscount(DISCOUNT_PERCENT));
+    toast.success("10% discount applied!");
+    setCode("");
+  };
 
   // Empty Cart
   if (cartProducts.length === 0) {
@@ -180,11 +200,35 @@ function Cart() {
           <h2 className="text-sm font-semibold tracking-[0.2em] uppercase mb-6">
             Cart Totals
           </h2>
+          
+          {/* Discount code */}
+          <div className="mb-6 flex gap-2">
+            <input
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="Discount code"
+              className="min-w-0 flex-1 border border-gray-300 px-4 py-3 text-sm outline-none focus:border-orange-500"
+            />
+            <button
+              type="button"
+              onClick={handleApplyCode}
+              className="cursor-pointer bg-[#1f1a1d] px-5 text-xs font-semibold tracking-[0.15em] text-white transition-colors duration-300 hover:bg-orange-500"
+            >
+              APPLY
+            </button>
+          </div>
           <div className="space-y-4 text-sm">
             <div className="flex justify-between">
               <span className="text-gray-500">Subtotal</span>
               <span>${subtotal.toFixed(2)}</span>
             </div>
+
+            {discount > 0 && (
+              <div className="flex justify-between text-green-600">
+                <span>Discount ({discount}%)</span>
+                <span>-${discountAmount.toFixed(2)}</span>
+              </div>
+            )}
 
             <div className="flex justify-between">
               <span className="text-gray-500">Shipping</span>

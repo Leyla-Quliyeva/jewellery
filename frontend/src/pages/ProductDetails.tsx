@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useGetProductsByIdQuery } from "@/services/productsApi";
-import { Link, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { ShoppingBag, ChevronDown, ChevronUp } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { toast } from "sonner";
@@ -16,6 +16,8 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
 
   const { data: product, isLoading, isError } = useGetProductsByIdQuery(id!);
+
+  const navigate = useNavigate();
 
   if (isLoading)
     return (
@@ -40,6 +42,19 @@ const ProductDetails = () => {
       `${product.name} (${quantity} ${quantity === 1 ? "item" : "items"}) added to cart`,
     );
     setQuantity(1);
+  };
+
+  const handleBuyNow = () => {
+    dispatch(
+      addToCart({
+        id: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        quantity,
+      }),
+    );
+    navigate("/place-order");
   };
 
   return (
@@ -111,14 +126,13 @@ const ProductDetails = () => {
               </button>
             </div>
 
-            <Link to="/place-order">
-              <button
-                type="button"
-                className="mt-5 h-14 w-full cursor-pointer bg-black font-semibold tracking-widest text-white transition-colors duration-300 ease-in hover:bg-orange-500 md:mt-10"
-              >
-                BUY IT NOW
-              </button>
-            </Link>
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="mt-5 h-14 w-full cursor-pointer bg-black font-semibold tracking-widest text-white transition-colors duration-300 ease-in hover:bg-orange-500 md:mt-10"
+            >
+              BUY IT NOW
+            </button>
           </div>
         </div>
       </div>

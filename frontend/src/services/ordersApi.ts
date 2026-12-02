@@ -9,6 +9,7 @@ export interface OrderItem {
 
 export interface CreateOrderBody {
   items: OrderItem[];
+  discount?: number;
   total: number;
   customer: {
     fullName: string;

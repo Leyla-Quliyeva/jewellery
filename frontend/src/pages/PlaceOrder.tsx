@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 function PlaceOrder() {
   const dispatch = useDispatch();
   const cart = useSelector((state: RootState) => state.cart.items);
+  const discount = useSelector((state: RootState) => state.cart.discount);
   const { data: products = [] } = useGetProductsQuery();
   const [createOrder, { isLoading }] = useCreateOrderMutation();
 
@@ -35,8 +36,9 @@ function PlaceOrder() {
     (sum, p) => sum + p.price * p.quantity,
     0,
   );
+  const discountAmount = (subtotal * discount) / 100;
   const shipping = subtotal >= 200 ? 0 : 15;
-  const total = subtotal + shipping;
+  const total = subtotal - discountAmount + shipping;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -61,6 +63,7 @@ function PlaceOrder() {
           price: p.price,
           quantity: p.quantity,
         })),
+        discount,
         total,
         customer: form,
       }).unwrap();
@@ -200,6 +203,14 @@ function PlaceOrder() {
                 <span className="text-gray-500">Subtotal</span>
                 <span>${subtotal.toFixed(2)}</span>
               </div>
+
+              {discount > 0 && (
+                <div className="flex justify-between text-green-600">
+                  <span>Discount ({discount}%)</span>
+                  <span>-${discountAmount.toFixed(2)}</span>
+                </div>
+              )}
+
               <div className="flex justify-between">
                 <span className="text-gray-500">Shipping</span>
                 <span>

@@ -17,8 +17,7 @@ interface OrderItem {
 // Yeni sifariş yarat
 export const createOrder = async (req: Request, res: Response) => {
   try {
-    const { items, customer } = req.body;
-
+    const { items, customer, discount } = req.body;
     // 1. Yoxlama
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ message: "Sebet bosdur" });
@@ -65,14 +64,18 @@ export const createOrder = async (req: Request, res: Response) => {
       subtotal += product.price * quantity;
     }
 
-    // 3. Çatdırılma və total (backend özü hesablayır)
+    // 3. Çatdırılma və total
+    const discountPercent = discount === 10 ? 10 : 0;
     const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
-    const total = subtotal + shipping;
+    const total = Number(
+      (subtotal - (subtotal * discountPercent) / 100 + shipping).toFixed(2),
+    );
 
     // 4. Sifarişi saxlayırıq
     const orderData = {
       items: orderItems,
       subtotal,
+      discount: discountPercent,
       shipping,
       total,
       customer: {

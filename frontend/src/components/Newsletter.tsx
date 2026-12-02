@@ -3,10 +3,10 @@ import { assets } from "../assets/assets";
 import { FaPaperPlane } from "react-icons/fa";
 import { toast } from "sonner";
 
- const Newsletter = () => {
+const Newsletter = () => {
   const [email, setEmail] = useState("");
 
-   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const normalized = email.trim().toLowerCase();
@@ -32,7 +32,7 @@ import { toast } from "sonner";
     );
 
     toast.success("Thank you for subscribing!", {
-      description: "Enjoy 10% OFF your first order.",
+      description: "Use code LUJIRIA10 at checkout for 10% OFF.",
     });
     setEmail("");
   };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ShoppingBag, ChevronDown, ChevronUp} from "lucide-react";
+import { ShoppingBag, ChevronDown, ChevronUp } from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,

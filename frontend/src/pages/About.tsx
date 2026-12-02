@@ -4,7 +4,7 @@ import Newsletter from "@/components/Newsletter";
 
 const About = () => {
   return (
-    <div className="mt-13 md:mt-15 mb-8 md:mb-12">
+    <div className="w-full">
       <div className="relative urbanist text-white">
         <img
           className="w-full h-48 sm:h-64 md:h-80 object-cover"
