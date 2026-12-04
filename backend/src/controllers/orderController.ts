@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { db } from "../config/firebase.js";
+import type { AuthRequest } from "../middleware/authMiddleware.js";
 
 const ordersRef = db.collection("orders");
 const productsRef = db.collection("products");
@@ -14,8 +15,14 @@ interface OrderItem {
   quantity: number;
 }
 
+interface OrderDoc {
+  id: string;
+  createdAt: string;
+  [key: string]: unknown;
+}
+
 // Yeni sifariş yarat
-export const createOrder = async (req: Request, res: Response) => {
+export const createOrder = async (req: AuthRequest, res: Response) => {
   try {
     const { items, customer, discount } = req.body;
     // 1. Yoxlama
@@ -73,6 +80,8 @@ export const createOrder = async (req: Request, res: Response) => {
 
     // 4. Sifarişi saxlayırıq
     const orderData = {
+      userId: req.user!.id,
+
       items: orderItems,
       subtotal,
       discount: discountPercent,
@@ -95,6 +104,62 @@ export const createOrder = async (req: Request, res: Response) => {
       id: doc.id,
       ...orderData,
     });
+  } catch (error) {
+    res.status(500).json({ message: "Server xetasi" });
+  }
+};
+
+// İstifadəçinin öz sifarişləri
+export const getMyOrders = async (req: AuthRequest, res: Response) => {
+  try {
+    const snapshot = await ordersRef.where("userId", "==", req.user!.id).get();
+
+    const orders = snapshot.docs
+      .map((doc) => ({ id: doc.id, ...doc.data() }) as OrderDoc)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+    res.status(200).json(orders);
+  } catch (error) {
+    res.status(500).json({ message: "Server xetasi" });
+  }
+};
+const VALID_STATUSES = ["pending", "shipped", "delivered"];
+
+// Admin: bütün sifarişlər
+export const getAllOrders = async (_req: Request, res: Response) => {
+  try {
+    const snapshot = await ordersRef.get();
+
+    const orders = snapshot.docs
+      .map((doc) => ({ id: doc.id, ...doc.data() }) as OrderDoc)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+    res.status(200).json(orders);
+  } catch (error) {
+    res.status(500).json({ message: "Server xetasi" });
+  }
+};
+
+// Admin: sifarişin statusunu dəyiş
+export const updateOrderStatus = async (req: Request, res: Response) => {
+  try {
+    const id = req.params.id as string;
+    const { status } = req.body;
+
+    if (!VALID_STATUSES.includes(status)) {
+      return res.status(400).json({ message: "Status yanlisdir" });
+    }
+
+    const orderRef = ordersRef.doc(id);
+    const existing = await orderRef.get();
+
+    if (!existing.exists) {
+      return res.status(404).json({ message: "Sifaris tapilmadi" });
+    }
+
+    await orderRef.update({ status });
+
+    res.status(200).json({ id, status });
   } catch (error) {
     res.status(500).json({ message: "Server xetasi" });
   }

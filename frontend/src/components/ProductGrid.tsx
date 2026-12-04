@@ -59,11 +59,12 @@ const ProductGrid = ({
 
   return (
     <div className="mt-20">
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
+        {" "}
         <div className="flex items-center gap-6">
           <button
             onClick={onToggleFilters}
-            className="flex gap-3 items-center border-2 border-black urbanist font-semibold tracking-[0.9px] px-8 py-2 text-lg cursor-pointer hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors"
+            className="flex gap-3 items-center border outline-none  urbanist font-semibold tracking-[0.9px] px-4 sm:px-8 py-2 text-lg cursor-pointer hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors"
           >
             <SlidersHorizontal size={19} />
             {showFilters ? "Hide Filter" : "Filter"}
@@ -74,11 +75,11 @@ const ProductGrid = ({
             {sortedProducts.length === 1 ? "product" : "products"}
           </p>
         </div>
-
+        
         <select
           onChange={(e) => setSortBy(e.target.value)}
           value={sortBy}
-          className="border border-gray-300 px-4 py-2 outline-none"
+          className="border border-gray-300 px-2 sm:px-4 py-2 text-sm sm:text-base outline-none w-31 sm:w-auto"
         >
           <option value="default">Sort By</option>
           <option value="low-high">Price: Low-High</option>

@@ -2,10 +2,22 @@ import { Link, NavLink } from "react-router-dom";
 import { assets } from "../assets/assets";
 import { Search, User, ShoppingBag, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
 import SearchBar from "./SearchBar";
 import { useGetProductsQuery } from "@/services/productsApi";
+import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { logout } from "@/features/Auth/authSlice";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Navbar = () => {
   useGetProductsQuery();
@@ -15,6 +27,16 @@ const Navbar = () => {
   const count = useSelector((state: RootState) =>
     state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
   );
+
+  const user = useSelector((state: RootState) => state.auth.user);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    toast.success("Logged out");
+    navigate("/");
+  };
 
   return (
     <div className="relative flex items-center justify-between -mt-7.5 -mb-11 font-semibold">
@@ -70,25 +92,55 @@ const Navbar = () => {
         )}
 
         {/* User Dropdown Menyu */}
-        <div className="relative group">
-          <User className="w-6 h-6 text-black cursor-pointer" />
+        {user ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger className="outline-none">
+              <User className="w-6 h-6 text-black cursor-pointer" />
+            </DropdownMenuTrigger>
 
-          {/* Dropdown pəncərəsi  */}
-          {/* <div className="absolute right-0 pt-3 hidden group-hover:block dropdown-menu">
-            <div className="flex flex-col gap-2 w-36 py-3 px-5 bg-slate-100 text-gray-500 rounded shadow-md">
-              <p className="cursor-pointer hover:text-black">My Profile</p>
-              <p className="cursor-pointer hover:text-black">Orders</p>
-              <p className="cursor-pointer hover:text-black">Logout</p>
-            </div>
-          </div> */}
-        </div>
+            <DropdownMenuContent align="end" className="w-48 urbanist">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="truncate text-sm">
+                  {user.name}
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+
+              <DropdownMenuSeparator />
+
+              <DropdownMenuItem
+                className="text-base"
+                onClick={() => navigate("/orders")}
+              >
+                Orders
+              </DropdownMenuItem>
+
+              {user.role === "admin" && (
+                <DropdownMenuItem
+                  className="text-base"
+                  onClick={() => navigate("/admin")}
+                >
+                  Admin
+                </DropdownMenuItem>
+              )}
+
+              <DropdownMenuItem className="text-base" onClick={handleLogout}>
+                Logout
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <User
+            className="w-6 h-6 text-black cursor-pointer"
+            onClick={() => navigate("/login")}
+          />
+        )}
 
         {/* Səbət */}
-        <Link to="/cart" className="relative ">
+        <Link to="/cart" className="relative inline-flex">
           <ShoppingBag className="w-6 h-6 text-black cursor-pointer" />
 
           {count > 0 && (
-            <span className="absolute right-0 top-0 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-xs text-white">
+            <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-xs text-white">
               {count}
             </span>
           )}

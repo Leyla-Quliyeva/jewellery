@@ -1,4 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import type { RootState } from "@/store/store";
 
 export interface OrderItem {
   productId: string;
@@ -28,10 +29,8 @@ export interface Order extends CreateOrderBody {
 
 const baseQuery = fetchBaseQuery({
   baseUrl: "http://localhost:5000/api",
-  prepareHeaders: (headers) => {
-    const token = localStorage.getItem("token");
-
-    headers.set("Content-Type", "application/json");
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.token;
 
     if (token) {
       headers.set("Authorization", `Bearer ${token}`);
@@ -51,14 +50,34 @@ export const ordersApi = createApi({
         method: "POST",
         body,
       }),
-      invalidatesTags:["Orders"]
+      invalidatesTags: ["Orders"],
     }),
-    getMyOrders:builder.query<Order[],void>({
-      query:()=>"/orders/my",
-      providesTags:["Orders"]
-      
-    })
+    getMyOrders: builder.query<Order[], void>({
+      query: () => "/orders/my",
+      providesTags: ["Orders"],
+    }),
+    getAllOrders: builder.query<Order[], void>({
+      query: () => "/orders",
+      providesTags: ["Orders"],
+    }),
+
+    updateOrderStatus: builder.mutation<
+      { id: string; status: Order["status"] },
+      { id: string; status: Order["status"] }
+    >({
+      query: ({ id, status }) => ({
+        url: `/orders/${id}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: ["Orders"],
+    }),
   }),
 });
 
-export const { useCreateOrderMutation, useGetMyOrdersQuery } = ordersApi;
+export const {
+  useCreateOrderMutation,
+  useGetMyOrdersQuery,
+  useGetAllOrdersQuery,
+  useUpdateOrderStatusMutation,
+} = ordersApi;
