@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import {
   useGetAllOrdersQuery,
@@ -53,6 +52,7 @@ const AdminOrders = () => {
       </div>
     );
   }
+  
   if (isError)
     return (
       <p className="py-20 text-center text-red-500">Could not load orders.</p>
@@ -68,24 +68,18 @@ const AdminOrders = () => {
   );
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Orders</h1>
-        <Link to="/admin" className="text-sm text-orange-500 underline">
-          Back to dashboard
-        </Link>
-      </div>
+    <div>
+      <h1 className="text-2xl font-bold text-slate-900">Orders</h1>
 
-      {/* Status tabları */}
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mt-6 mb-6 flex flex-wrap gap-2">
         {FILTERS.map(({ value, label }) => (
           <button
             key={value}
             onClick={() => setFilter(value)}
-            className={`rounded-full border px-4 py-1.5 text-sm ${
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
               filter === value
                 ? "border-orange-500 bg-orange-500 text-white"
-                : "hover:bg-gray-50"
+                : "border-slate-200 bg-white text-slate-700 hover:bg-orange-50"
             }`}
           >
             {label} ({countFor(value)})
@@ -94,18 +88,25 @@ const AdminOrders = () => {
       </div>
 
       {filteredOrders?.length === 0 && (
-        <p className="py-10 text-center text-gray-500">
+        <p className="py-10 text-center text-slate-500">
           No orders in this category.
         </p>
       )}
 
       <div className="space-y-4">
         {filteredOrders?.map((order) => (
-          <div key={order.id} className="rounded-xl border p-4 shadow-sm">
+          <div
+            key={order.id}
+            className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm"
+          >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm text-gray-500">
-                {new Date(order.createdAt).toLocaleString()}
-              </p>
+              <div>
+                <p className="text-xs text-slate-500">Order ID</p>
+                <p className="text-sm font-medium break-all">{order.id}</p>
+                <p className="mt-1 text-xs text-slate-500">
+                  {new Date(order.createdAt).toLocaleString()}
+                </p>
+              </div>
 
               <div className="flex items-center gap-2">
                 <span
@@ -125,7 +126,7 @@ const AdminOrders = () => {
                       e.target.value as Order["status"],
                     )
                   }
-                  className="rounded-md border px-2 py-1 text-sm"
+                  className="rounded-md border border-slate-300 bg-white px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-orange-400"
                 >
                   <option value="pending">Pending</option>
                   <option value="shipped">Shipped</option>
@@ -136,13 +137,13 @@ const AdminOrders = () => {
 
             <div className="mb-3 text-sm">
               <p className="font-medium">{order.customer.fullName}</p>
-              <p className="text-gray-600">{order.customer.phone}</p>
-              <p className="text-gray-600">
+              <p className="text-slate-600">{order.customer.phone}</p>
+              <p className="text-slate-600">
                 {order.customer.city && `${order.customer.city}, `}
                 {order.customer.address}
               </p>
               {order.customer.note && (
-                <p className="mt-1 text-gray-500">
+                <p className="mt-1 text-slate-500">
                   Note: {order.customer.note}
                 </p>
               )}

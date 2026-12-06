@@ -143,9 +143,10 @@ const Contact = () => {
 
             <button
               type="submit"
-              className="mx-auto bg-black px-16 py-4 text-sm font-medium uppercase tracking-[5px] transition-colors duration-500 ease-in-out text-white  cursor-pointer hover:bg-orange-500"
+              disabled={isLoading}
+              className="mx-auto bg-black px-16 py-4 text-sm font-medium uppercase tracking-[5px] transition-colors duration-500 ease-in-out text-white cursor-pointer hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Submit
+              {isLoading ? "Sending..." : "Submit"}
             </button>
           </form>
         </div>

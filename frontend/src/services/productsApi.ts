@@ -44,7 +44,7 @@ export const productsApi = createApi({
     // getProductsById
     getProductsById: builder.query<Product, string>({
       query: (id) => `/products/${id}`,
-      providesTags: (result, error, id) => [{ type: "Products", id }],
+      providesTags: (_result, _error, id) => [{ type: "Products", id }],
     }),
 
     // createProduct
@@ -67,7 +67,7 @@ export const productsApi = createApi({
         method: "PUT",
         body: updateProduct,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         { type: "Products" as const, id },
         { type: "Products" as const, id: "LIST" },
       ],
@@ -79,7 +79,7 @@ export const productsApi = createApi({
         url: `/products/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: (result, error, id) => [
+      invalidatesTags: (_result, _error, id) => [
         { type: "Products" as const, id },
         { type: "Products" as const, id: "LIST" },
       ],

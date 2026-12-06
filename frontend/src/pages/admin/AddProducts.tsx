@@ -6,6 +6,9 @@ import {
   useGetProductsQuery,
 } from "@/services/productsApi";
 
+const inputClass =
+  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400";
+
 const AddProduct = () => {
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
@@ -30,7 +33,6 @@ const AddProduct = () => {
   const [createProduct, { isLoading }] = useCreateProductMutation();
   const navigate = useNavigate();
 
-  // Mövcud kateqoriyalar
   const categories = Array.from(
     new Set(products?.map((product) => product.category) ?? []),
   );
@@ -72,27 +74,21 @@ const AddProduct = () => {
   };
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Add product</h1>
-        <Link
-          to="/admin/products"
-          className="text-sm text-orange-500 underline"
-        >
-          Back to products
-        </Link>
-      </div>
+    <div>
+      <h1 className="mt-2 text-center text-2xl font-bold text-slate-900 md:mt-10">
+        Add product
+      </h1>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border p-6 shadow-sm"
+        className="mx-auto mt-6 max-w-lg space-y-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:mt-10"
       >
         <input
           type="text"
           placeholder="Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
 
         <input
@@ -101,7 +97,7 @@ const AddProduct = () => {
           placeholder="Category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
         <datalist id="categories">
           {categories.map((c) => (
@@ -116,7 +112,7 @@ const AddProduct = () => {
           placeholder="Price"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
 
         <input
@@ -124,10 +120,9 @@ const AddProduct = () => {
           placeholder="/images/products/example.jpg"
           value={image}
           onChange={(e) => setImage(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
 
-        {/* Şəkil önizləməsi */}
         {previewSrc &&
           (previewError ? (
             <p className="text-sm text-red-500">Image not found at this path</p>
@@ -140,13 +135,21 @@ const AddProduct = () => {
             />
           ))}
 
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full rounded-md bg-orange-500 py-2 text-white disabled:opacity-60"
-        >
-          {isLoading ? "Please wait..." : "Add product"}
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="flex-1 cursor-pointer rounded-md bg-orange-500 py-2 font-medium text-white hover:bg-orange-600 disabled:opacity-60"
+          >
+            {isLoading ? "Please wait..." : "Add product"}
+          </button>
+          <Link
+            to="/admin/products"
+            className="cursor-pointer rounded-md bg-orange-500 px-4 py-2 text-center font-medium text-white hover:bg-orange-600"
+          >
+            Cancel
+          </Link>
+        </div>
       </form>
     </div>
   );

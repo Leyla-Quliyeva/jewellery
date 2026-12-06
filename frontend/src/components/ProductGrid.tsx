@@ -75,11 +75,10 @@ const ProductGrid = ({
             {sortedProducts.length === 1 ? "product" : "products"}
           </p>
         </div>
-        
         <select
           onChange={(e) => setSortBy(e.target.value)}
           value={sortBy}
-          className="border border-gray-300 px-2 sm:px-4 py-2 text-sm sm:text-base outline-none w-31 sm:w-auto"
+          className="urbanist h-11 w-36 cursor-pointer border border-gray-300 bg-white px-2 text-base outline-none focus:border-orange-400 sm:w-auto sm:px-4"
         >
           <option value="default">Sort By</option>
           <option value="low-high">Price: Low-High</option>

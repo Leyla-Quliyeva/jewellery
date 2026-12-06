@@ -8,6 +8,9 @@ import {
 } from "@/services/productsApi";
 import { QuarterRing } from "@/components/quarter-ring";
 
+const inputClass =
+  "w-full rounded-md border border-slate-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400";
+
 interface ProductData {
   id: string;
   name: string;
@@ -83,27 +86,19 @@ const EditForm = ({ product }: { product: ProductData }) => {
   };
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-10">
-      <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Edit product</h1>
-        <Link
-          to="/admin/products"
-          className="text-sm text-orange-500 underline"
-        >
-          Back to products
-        </Link>
-      </div>
+    <div>
+      <h1 className="text-2xl text-center font-bold text-slate-900">Edit product</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-xl border p-6 shadow-sm"
+        className="mt-6 max-w-lg space-y-4 mx-auto rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
       >
         <input
           type="text"
           placeholder="Name"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
 
         <input
@@ -112,7 +107,7 @@ const EditForm = ({ product }: { product: ProductData }) => {
           placeholder="Category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
         <datalist id="categories">
           {categories.map((c) => (
@@ -127,7 +122,7 @@ const EditForm = ({ product }: { product: ProductData }) => {
           placeholder="Price"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
 
         <input
@@ -135,7 +130,7 @@ const EditForm = ({ product }: { product: ProductData }) => {
           placeholder="/images/products/example.jpg"
           value={image}
           onChange={(e) => setImage(e.target.value)}
-          className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400"
+          className={inputClass}
         />
 
         {previewSrc &&
@@ -150,13 +145,21 @@ const EditForm = ({ product }: { product: ProductData }) => {
             />
           ))}
 
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="w-full rounded-md bg-orange-500 py-2 text-white disabled:opacity-60"
-        >
-          {isLoading ? "Please wait..." : "Save changes"}
-        </button>
+        <div className="flex gap-3">
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="flex-1 rounded-md bg-orange-500 py-2 font-medium text-white cursor-pointer hover:bg-orange-600 disabled:opacity-60"
+          >
+            {isLoading ? "Please wait..." : "Save changes"}
+          </button>
+          <Link
+            to="/admin/products"
+            className="rounded-md  bg-orange-500 px-4 py-2 cursor-pointer text-center text-white hover:bg-orange-600 disabled:opacity-60"
+          >
+            Cancel
+          </Link>
+        </div>
       </form>
     </div>
   );
@@ -168,7 +171,7 @@ const EditProduct = () => {
 
   if (isLoading) {
     return (
-      <div className="flex flex-col items-center justify-center mt-15 gap-3">
+      <div className="flex flex-col items-center justify-center gap-3 py-20">
         <QuarterRing className="size-13" />
         <p>Loading...</p>
       </div>
@@ -179,9 +182,14 @@ const EditProduct = () => {
     return (
       <div className="py-20 text-center">
         <p className="mb-4 text-red-500">Product not found.</p>
-        <Link to="/admin/products" className="text-orange-500 underline">
+        <Link
+          to="/admin/products"
+          className="mt-8 bg-[#1f1a1d] text-white px-12 py-4 text-sm font-semibold tracking-[0.15em] hover:bg-orange-400 transition-colors duration-300 ease-in-out"
+        >
           Back to products
         </Link>
+
+     
       </div>
     );
   }
