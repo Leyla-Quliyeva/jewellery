@@ -28,7 +28,7 @@ export interface Order extends CreateOrderBody {
 }
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:5000/api",
+  baseUrl: `${import.meta.env.VITE_API_URL}/api/products`,
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.token;
 
