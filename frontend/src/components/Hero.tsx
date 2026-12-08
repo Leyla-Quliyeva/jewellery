@@ -8,13 +8,13 @@ const Hero = () => {
         <img
           src={assets.home_1}
           alt="Lujiria Home"
-          className="absolute inset-0 h-full w-full object-cover md:static md:h-auto"
+          className="absolute inset-0 h-full w-full object-cover object-[65%_center] md:static md:h-auto md:object-center"
         />
 
-        <div className="absolute inset-0 bg-white/40 md:hidden" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.3),rgba(255,255,255,0.35),transparent)] md:hidden" />
 
         <div className="absolute inset-0 flex flex-col items-start justify-center gap-6 px-6 sm:px-10 md:pl-16 lg:pl-32">
-          <div className="flex flex-col gap-2 md:gap-3">
+          <div className="flex max-w-[70%] flex-col gap-2 sm:max-w-none md:gap-3">
             <span className="text-xs font-semibold tracking-[3px] text-gray-900 md:text-[15px] md:tracking-[4px]">
               Trend Via Designs
             </span>
