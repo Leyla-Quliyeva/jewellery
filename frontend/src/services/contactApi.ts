@@ -9,7 +9,7 @@ interface ContactForm {
 export const contactApi = createApi({
   reducerPath: "contactApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_API_URL}/api/contact`,
+    baseUrl: `${import.meta.env.VITE_API_URL}/api`,
   }),
   endpoints: (builder) => ({
     sendMessage: builder.mutation<{ success: boolean }, ContactForm>({
