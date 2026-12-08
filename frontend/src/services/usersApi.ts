@@ -12,7 +12,7 @@ export interface AdminUser {
 export const usersApi = createApi({
   reducerPath: "usersApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_API_URL}/api/products`,
+    baseUrl: `${import.meta.env.VITE_API_URL}/api/users`,
     prepareHeaders: (headers, { getState }) => {
       const token = (getState() as RootState).auth.token;
 
