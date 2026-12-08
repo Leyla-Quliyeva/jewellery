@@ -18,9 +18,12 @@ const AboutSection = () => {
           confidence, and timeless elegance, adding a touch of sophistication to
           every moment.
         </p>
-        <button className="mt-8 h-11 cursor-pointer border border-black bg-black px-8 text-sm font-medium tracking-widest text-white transition-colors duration-300 hover:bg-white hover:text-black md:mt-14 md:h-12">
-          <Link to="/collection"> SHOP NOW</Link>
-        </button>
+        <Link
+  to="/collection"
+  className="mt-8 inline-flex h-11 items-center border border-black bg-black px-8 text-sm font-medium tracking-widest text-white transition-colors duration-300 hover:bg-white hover:text-black md:mt-14 md:h-12"
+>
+  SHOP NOW
+</Link>
       </div>
 
       {/* Right */}
