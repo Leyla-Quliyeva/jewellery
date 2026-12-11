@@ -1,32 +1,41 @@
 import type { Request, Response } from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { z } from "zod";
 import { db } from "../config/firebase.js";
 
 const usersRef = db.collection("users");
 
-const createToken = (id: string, role: string) =>
-  jwt.sign({ id, role }, process.env.JWT_SECRET as string, { expiresIn: "7d" });
+const DUMMY_HASH = bcrypt.hashSync("dummy-password", 10);
+
+const registerSchema = z.object({
+  name: z.string().trim().min(2).max(50),
+  email: z.string().trim().toLowerCase().email(),
+  password: z.string().min(6).max(72),
+});
+
+const loginSchema = z.object({
+  email: z.string().trim().toLowerCase().email(),
+  password: z.string().min(1).max(72),
+});
+
+const createToken = (id: string, role: string) => {
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is missing");
+  return jwt.sign({ id, role }, process.env.JWT_SECRET, {
+    expiresIn: "7d",
+    algorithm: "HS256",
+  });
+};
 
 export const register = async (req: Request, res: Response) => {
   try {
-    const { name, email, password } = req.body;
-
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: "Please fill in all fields" });
+    const parsed = registerSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Invalid input" });
     }
-    if (password.length < 6) {
-      return res
-        .status(400)
-        .json({ message: "Password must be at least 6 characters" });
-    }
+    const { name, email, password } = parsed.data;
 
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const existing = await usersRef
-      .where("email", "==", normalizedEmail)
-      .limit(1)
-      .get();
+    const existing = await usersRef.where("email", "==", email).limit(1).get();
     if (!existing.empty) {
       return res
         .status(409)
@@ -36,8 +45,8 @@ export const register = async (req: Request, res: Response) => {
     const passwordHash = await bcrypt.hash(password, 10);
 
     const newUser = {
-      name: name.trim(),
-      email: normalizedEmail,
+      name,
+      email,
       passwordHash,
       role: "user",
       createdAt: Date.now(),
@@ -47,12 +56,7 @@ export const register = async (req: Request, res: Response) => {
 
     res.status(201).json({
       token: createToken(doc.id, newUser.role),
-      user: {
-        id: doc.id,
-        name: newUser.name,
-        email: newUser.email,
-        role: newUser.role,
-      },
+      user: { id: doc.id, name, email, role: newUser.role },
     });
   } catch (error) {
     console.error(error);
@@ -62,29 +66,24 @@ export const register = async (req: Request, res: Response) => {
 
 export const login = async (req: Request, res: Response) => {
   try {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
-      return res
-        .status(400)
-        .json({ message: "Please enter your email and password" });
+    const parsed = loginSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Invalid input" });
     }
+    const { email, password } = parsed.data;
 
-    const snapshot = await usersRef
-      .where("email", "==", email.trim().toLowerCase())
-      .limit(1)
-      .get();
+    const snapshot = await usersRef.where("email", "==", email).limit(1).get();
 
-    if (snapshot.empty) {
+    const doc = snapshot.empty ? null : snapshot.docs[0];
+    const user = doc ? doc.data() : null;
+
+    const isMatch = await bcrypt.compare(
+      password,
+      user?.passwordHash ?? DUMMY_HASH,
+    );
+
+    if (!doc || !user || !isMatch) {
       return res.status(401).json({ message: "Invalid email or password" });
-    }
-
-    const doc = snapshot.docs[0];
-    const user = doc.data();
-
-    const isMatch = await bcrypt.compare(password, user.passwordHash);
-    if (!isMatch) {
-      return res.status(401).json({ message: "Email və ya parol səhvdir" });
     }
 
     res.json({

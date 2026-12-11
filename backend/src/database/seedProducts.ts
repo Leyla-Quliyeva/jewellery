@@ -12,7 +12,7 @@ const seed = async () => {
   });
 
   await batch.commit();
-  console.log("Məhsullar yükləndi");
+  console.log("Products loaded successfully.");
   process.exit(0);
 };
 

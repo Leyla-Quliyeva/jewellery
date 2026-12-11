@@ -1,31 +1,30 @@
 import type { Request, Response } from "express";
+import { z } from "zod";
 import { db } from "../config/firebase.js";
 
 const messagesRef = db.collection("messages");
 
+const messageSchema = z.object({
+  name: z.string().trim().min(2).max(50),
+  email: z.string().trim().toLowerCase().email().max(100),
+  message: z.string().trim().min(5).max(2000),
+});
+
 export const createMessage = async (req: Request, res: Response) => {
   try {
-    const { name, email, message } = req.body;
-
-    if (!name?.trim() || !email?.trim() || !message?.trim()) {
-      return res.status(400).json({ message: "Bütün sahələr məcburidir" });
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
-      return res.status(400).json({ message: "Email formatı düzgün deyil" });
+    const parsed = messageSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Please fill in all fields correctly" });
     }
 
-    const data = {
-      name: name.trim(),
-      email: email.trim().toLowerCase(),
-      message: message.trim(),
+    const doc = await messagesRef.add({
+      ...parsed.data,
       createdAt: new Date().toISOString(),
-    };
+    });
 
-    const doc = await messagesRef.add(data);
     res.status(201).json({ success: true, id: doc.id });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };

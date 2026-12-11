@@ -18,6 +18,7 @@ export const getUsers = async (_req: Request, res: Response) => {
 
     res.status(200).json(users);
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
   }
 };

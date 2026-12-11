@@ -15,7 +15,7 @@ export const getProducts = async (req: Request, res: Response) => {
 
     res.status(200).json(products);
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -26,7 +26,7 @@ export const getProductById = async (req: Request, res: Response) => {
     const product = await productsRef.doc(id).get();
 
     if (!product.exists) {
-      return res.status(404).json({ message: "mehsul tapilmadi" });
+      return res.status(404).json({ message: "Product not found." });
     }
 
     res.status(200).json({
@@ -34,7 +34,7 @@ export const getProductById = async (req: Request, res: Response) => {
       ...product.data(),
     });
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -51,7 +51,7 @@ export const createProduct = async (req: Request, res: Response) => {
       !image
     ) {
       return res.status(400).json({
-        message: "Melumatlari duzgun daxil edin",
+        message: "Please enter the information correctly.",
       });
     }
 
@@ -72,7 +72,7 @@ export const createProduct = async (req: Request, res: Response) => {
       ...newProduct,
     });
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -86,7 +86,7 @@ export const updateProduct = async (req: Request, res: Response) => {
     const existingProduct = await product.get();
 
     if (!existingProduct.exists) {
-      return res.status(404).json({ message: "mehsul tapilmadi" });
+      return res.status(404).json({ message: "Product not found." });
     }
 
     if (
@@ -97,7 +97,7 @@ export const updateProduct = async (req: Request, res: Response) => {
       !image
     ) {
       return res.status(400).json({
-        message: "Melumatlari duzgun daxil edin",
+        message: "Please enter the information correctly.",
       });
     }
 
@@ -115,7 +115,7 @@ export const updateProduct = async (req: Request, res: Response) => {
       ...updatedProduct,
     });
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -127,13 +127,13 @@ export const deleteProduct = async (req: Request, res: Response) => {
     const existingProduct = await product.get();
 
     if (!existingProduct.exists) {
-      return res.status(404).json({ message: "mehsul tapilmadi" });
+      return res.status(404).json({ message: "Product not found." });
     }
 
     await product.delete();
 
-    res.status(200).json({ message: "mehsul silindi" });
+    res.status(200).json({ message: "Product deleted successfully." });
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };

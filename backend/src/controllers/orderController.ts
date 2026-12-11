@@ -27,7 +27,7 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
     const { items, customer, discount } = req.body;
     // 1. Yoxlama
     if (!Array.isArray(items) || items.length === 0) {
-      return res.status(400).json({ message: "Sebet bosdur" });
+      return res.status(400).json({ message: "Your cart is empty." });
     }
 
     if (
@@ -36,7 +36,7 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
       !customer?.address?.trim()
     ) {
       return res.status(400).json({
-        message: "Ad, telefon ve unvan mutleqdir",
+        message: "Name, phone number, and address are required.",
       });
     }
 
@@ -48,14 +48,16 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
       const quantity = Number(item.quantity);
 
       if (!item.productId || !Number.isInteger(quantity) || quantity < 1) {
-        return res.status(400).json({ message: "Sebetdeki mehsul yanlisdir" });
+        return res
+          .status(400)
+          .json({ message: "The product in your cart is incorrect." });
       }
 
       const doc = await productsRef.doc(item.productId).get();
 
       if (!doc.exists) {
         return res.status(400).json({
-          message: `Mehsul tapilmadi: ${item.productId}`,
+          message: `Product not found. ${item.productId}`,
         });
       }
 
@@ -105,7 +107,7 @@ export const createOrder = async (req: AuthRequest, res: Response) => {
       ...orderData,
     });
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -120,7 +122,7 @@ export const getMyOrders = async (req: AuthRequest, res: Response) => {
 
     res.status(200).json(orders);
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 const VALID_STATUSES = ["pending", "shipped", "delivered"];
@@ -136,7 +138,7 @@ export const getAllOrders = async (_req: Request, res: Response) => {
 
     res.status(200).json(orders);
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -147,20 +149,21 @@ export const updateOrderStatus = async (req: Request, res: Response) => {
     const { status } = req.body;
 
     if (!VALID_STATUSES.includes(status)) {
-      return res.status(400).json({ message: "Status yanlisdir" });
+      return res.status(400).json({ message: "Invalid status." });
     }
 
     const orderRef = ordersRef.doc(id);
     const existing = await orderRef.get();
 
     if (!existing.exists) {
-      return res.status(404).json({ message: "Sifaris tapilmadi" });
+      return res.status(404).json({ message: "Order not found." });
     }
 
     await orderRef.update({ status });
 
     res.status(200).json({ id, status });
   } catch (error) {
-    res.status(500).json({ message: "Server xetasi" });
+      console.error(error);
+    res.status(500).json({ message: "Server error" });
   }
 };

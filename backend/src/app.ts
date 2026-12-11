@@ -33,6 +33,7 @@ app.use("/api/contact", contactRoutes);
 app.use("/api/auth", authRoutes);
 
 app.use("/api/users", userRoutes);
+
 app.use(errorMiddleware);
 
 export default app;

@@ -200,7 +200,6 @@ function Cart() {
           <h2 className="text-sm font-semibold tracking-[0.2em] uppercase mb-6">
             Cart Totals
           </h2>
-          
           {/* Discount code */}
           <div className="mb-6 flex gap-2">
             <input
@@ -249,9 +248,9 @@ function Cart() {
         </div>
       </section>
 
-      <div className="-mt-25">
-        <hr className=" w-full border-gray-300 md:mt-35" />
+      <hr className=" w-full border-gray-300 md:mt-35" />
 
+      <div className="-mt-20">
         <Footer />
       </div>
     </>

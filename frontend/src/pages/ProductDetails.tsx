@@ -58,7 +58,7 @@ const ProductDetails = () => {
   };
 
   return (
-    <div className="mt-10 md:mt-15">
+    <div className="mt-11 md:mt-15">
       {/* ===== Product info ===== */}
       <div className="flex flex-col gap-7 px-5 md:px-10 lg:flex-row lg:gap-10">
         {/* left */}
@@ -169,7 +169,7 @@ const ProductDetails = () => {
         <div className="mt-10 flex flex-col items-center gap-6 px-5 md:px-10 lg:flex-row lg:gap-10">
           <div className="urbanist lg:w-1/2">
             <h2 className="text-xl font-semibold sm:text-2xl">
-              FROM EVERYDAY ELEGANCE TO TIMELESS LUXURY
+              From Everday Elegance To Timeless Luxury
             </h2>
             <p className="mt-4 max-w-lg text-sm font-medium leading-7 text-gray-500 sm:text-base sm:leading-8 md:text-justify">
               At Lujiria, we believe jewelry is more than just an accessory — it

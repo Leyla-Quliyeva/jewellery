@@ -9,7 +9,7 @@ const errorMiddleware = (
   console.error(err.message);
 
   res.status(500).json({
-    message: "Server xetasi",
+    message: "Server error",
   });
 };
 
