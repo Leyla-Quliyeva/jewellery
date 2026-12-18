@@ -1,6 +1,11 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
-import { createMessage } from "../controllers/contactController.js";
+import { rateLimit } from "express-rate-limit";import {
+  createMessage,
+  getMessages,
+  markMessageRead,
+  deleteMessage,
+} from "../controllers/contactController.js";
+import { authMiddleware, adminOnly } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
@@ -11,5 +16,9 @@ const contactLimiter = rateLimit({
 });
 
 router.post("/", contactLimiter, createMessage);
+
+router.get("/", authMiddleware, adminOnly, getMessages);
+router.patch("/:id/read", authMiddleware, adminOnly, markMessageRead);
+router.delete("/:id", authMiddleware, adminOnly, deleteMessage);
 
 export default router;
