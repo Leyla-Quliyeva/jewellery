@@ -22,6 +22,7 @@ import EditProduct from "./pages/admin/EditProduct";
 import AdminOrders from "./pages/admin/AdminOrders";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminLayout from "./pages/admin/AdminLayout";
+import Messages from "./pages/admin/Messages";
 
 const MainLayout = () => (
   <>
@@ -62,6 +63,7 @@ const App = () => {
     <Route path="products/:id/edit" element={<EditProduct />} />
     <Route path="orders" element={<AdminOrders />} />
     <Route path="users" element={<AdminUsers />} />
+    <Route path="messages" element={<Messages />} />
   </Route>
 </Route>
       </Routes>

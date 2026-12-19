@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   X,
+  Mail,
 } from "lucide-react";
 import { useDispatch } from "react-redux";
 import { logout } from "@/features/Auth/authSlice";
@@ -16,6 +17,7 @@ const links = [
   { to: "/admin/users", label: "Users", icon: Users },
   { to: "/admin/products", label: "Products", icon: Package },
   { to: "/admin/orders", label: "Orders", icon: ClipboardList },
+  { to: "/admin/messages", label: "Messages", icon: Mail },
   { to: "/", label: "Shop", icon: Store },
 ];
 
@@ -45,7 +47,6 @@ export default function AdminLayout() {
         </button>
       </header>
 
-      {/* Mobildə sidebar açılanda arxa qaralma */}
       {open && (
         <div
           className="fixed inset-0 z-40 bg-black/50 md:hidden"

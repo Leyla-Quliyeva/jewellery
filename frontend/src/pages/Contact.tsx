@@ -15,10 +15,11 @@ const Contact = () => {
   const [errors, setErrors] = useState({
     name: "",
     email: "",
+    message: "",
   });
 
   const validate = () => {
-    const newErrors = { name: "", email: "" };
+    const newErrors = { name: "", email: "", message: "" };
 
     if (!formData.name.trim()) {
       newErrors.name = "Please enter your name";
@@ -30,9 +31,13 @@ const Contact = () => {
       newErrors.email = "Please enter a valid email";
     }
 
+    if (formData.message.trim().length < 5) {
+      newErrors.message = "Message must be at least 5 characters";
+    }
+
     setErrors(newErrors);
 
-    return !newErrors.name && !newErrors.email;
+    return !newErrors.name && !newErrors.email && !newErrors.message;
   };
 
   const handleChange = (
@@ -121,7 +126,7 @@ const Contact = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className={`${inputClass} ${errors.name ? "border-red-500" : ""}`}
+                  className={`${inputClass} ${errors.email ? "border-red-500" : ""}`}
                 />
                 {errors.email && <p className="text-red-600">{errors.email}</p>}
               </div>
@@ -137,8 +142,11 @@ const Contact = () => {
                 rows={10}
                 value={formData.message}
                 onChange={handleChange}
-                className={`${inputClass} ${errors.name ? "border-red-500" : ""}`}
+                className={`${inputClass} ${errors.message ? "border-red-500" : ""}`}
               />
+              {errors.message && (
+                <p className="text-red-600">{errors.message}</p>
+              )}
             </div>
 
             <button
