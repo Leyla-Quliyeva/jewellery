@@ -37,12 +37,12 @@ const ProductCard = ({ id, image, name, price }: ProductCardProps) => {
   return (
     <>
       <Link to={`/product/${id}`} className="group block">
-        <div className="relative overflow-hidden">
+        <div className="relative aspect-4/5 overflow-hidden bg-gray-100 lg:aspect-square">
           <img
             src={image}
             alt={name}
             loading="lazy"
-            className="h-75 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
           {/* Düymələr */}
