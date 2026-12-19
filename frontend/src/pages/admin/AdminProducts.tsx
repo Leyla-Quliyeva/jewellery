@@ -112,6 +112,7 @@ const AdminProducts = () => {
                     >
                       Edit
                     </Link>
+                    
                     <button
                       onClick={() => {
                         setProductToDelete({

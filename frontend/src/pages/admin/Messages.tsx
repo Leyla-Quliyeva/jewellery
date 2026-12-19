@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Mail, Trash2, Check } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -6,11 +7,22 @@ import {
   useDeleteMessageMutation,
 } from "@/services/contactApi";
 import { QuarterRing } from "@/components/quarter-ring";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const Messages = () => {
   const { data: messages = [], isLoading, isError } = useGetMessagesQuery();
   const [markRead] = useMarkMessageReadMutation();
-  const [deleteMessage] = useDeleteMessageMutation();
+  const [deleteMessage, { isLoading: isDeleting }] = useDeleteMessageMutation();
+  const [messageToDelete, setMessageToDelete] = useState<string | null>(null);
 
   const handleRead = async (id: string) => {
     try {
@@ -20,14 +32,15 @@ const Messages = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this message?"))
-      return;
+  const handleDelete = async () => {
+    if (!messageToDelete) return;
     try {
-      await deleteMessage(id).unwrap();
+      await deleteMessage(messageToDelete).unwrap();
       toast.success("Message deleted");
     } catch {
       toast.error("Could not delete the message");
+    } finally {
+      setMessageToDelete(null);
     }
   };
 
@@ -45,7 +58,7 @@ const Messages = () => {
   const unread = messages.filter((m) => !m.read).length;
 
   return (
-    <div className="p-6 ">
+    <div className="p-6">
       <h1 className="mb-1 text-2xl font-semibold">Messages</h1>
       <p className="mb-6 text-sm text-gray-500">
         Total {messages.length}, unread {unread}
@@ -86,14 +99,15 @@ const Messages = () => {
               {!m.read && (
                 <button
                   onClick={() => handleRead(m.id)}
-                  className="flex cursor-pointer items-center gap-1 transition-colors duration-300 ease-in-out rounded border px-3 py-1 text-sm  text-orange-600 border-orange-400 hover:bg-orange-400 hover:text-white"
+                  className="flex cursor-pointer items-center gap-1 rounded border border-orange-400 px-3 py-1 text-sm text-orange-600 transition-colors duration-300 ease-in-out hover:bg-orange-400 hover:text-white"
                 >
                   <Check size={14} /> Mark as read
                 </button>
               )}
               <button
-                onClick={() => handleDelete(m.id)}
-                className="flex cursor-pointer items-center gap-1 rounded border transition-colors duration-300 ease-in-out border-orange-400 px-3 py-1 text-sm text-orange-600 hover:bg-orange-400 hover:text-white"
+                onClick={() => setMessageToDelete(m.id)}
+                disabled={isDeleting}
+                className="flex cursor-pointer items-center gap-1 rounded border border-orange-400 px-3 py-1 text-sm text-orange-600 transition-colors duration-300 ease-in-out hover:bg-orange-400 hover:text-white disabled:opacity-60"
               >
                 <Trash2 size={14} /> Delete
               </button>
@@ -101,6 +115,34 @@ const Messages = () => {
           </div>
         ))}
       </div>
+
+      <AlertDialog
+        open={messageToDelete !== null}
+        onOpenChange={(open) => {
+          if (!open) setMessageToDelete(null);
+        }}
+      >
+        <AlertDialogContent className="urbanist">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete message?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This message will be permanently deleted. This action cannot be
+              undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="cursor-pointer">
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="cursor-pointer bg-orange-500 text-white hover:bg-orange-600"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 };
